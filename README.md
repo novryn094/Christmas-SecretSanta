@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SecretSanta
 
-## Getting Started
+A Christmas celebration site: Gift Finder, Christmas Cards, Games, Advent Calendar,
+Santa's Workshop and Secret Santa gift exchanges.
 
-First, run the development server:
+Built with Next.js 16 (App Router), TypeScript, Tailwind CSS 4, shadcn/ui and Supabase
+(Auth, Postgres with row-level security, Storage and Edge Functions).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Getting started
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Install dependencies: `npm install`
+2. Copy `.env.example` to `.env.local` and fill in the Supabase URL and publishable key
+   (from your Supabase project's API settings, or from `npm run db:start` locally, which needs Docker).
+3. Apply the schema: `npx supabase db push` (hosted project) or `npm run db:reset` (local).
+4. Start the app: `npm run dev` and open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm run lint` / `npm run typecheck` | ESLint / TypeScript checks |
+| `npm run db:start` / `db:stop` | Start or stop the local Supabase stack (Docker) |
+| `npm run db:reset` | Recreate the local database from migrations and `supabase/seed.sql` |
+| `npm run db:types` | Regenerate `src/types/database.types.ts` from the local database |
 
-## Learn More
+## Layout
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app/(main)` public pages, `src/app/(auth)` sign-in pages, `src/app/(dashboard)` signed-in pages
+- `src/features/<feature>` server actions, queries and logic per feature
+- `src/components` UI (shadcn/ui in `components/ui`)
+- `src/lib/supabase` Supabase clients for the browser, server and proxy; `src/proxy.ts` refreshes sessions and protects dashboard routes
+- `supabase/migrations` database schema and access rules; `supabase/seed.sql` catalogue data
